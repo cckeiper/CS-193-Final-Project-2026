@@ -46,5 +46,12 @@ How to play:
 - [ ] Visual Effects
 
 
+## File Structure
+- assets: This is where static images and assets go.
+- docs: Information about the project.
+- matchgame: This is where the game code will go. So far, index.html and styles.css
+
+
+
 ## Author
 Clara Keiper, [GitHub](https://github.com/cckeiper)
