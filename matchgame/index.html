@@ -12,15 +12,21 @@
     <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script lang="javascript">
+        // objects for each princess with their image paths
+        var rapunzel = { name: 'Rapunzel', image: '../assets/Rapunzel.png'}
+        var cinderella = { name: 'Cinderella', image: '../assets/Cinderella.png'}
+        var elsa = { name: 'Elsa', image: '../assets/Elsa.png'}
+        var belle = { name: 'Belle', image: '../assets/Belle.png'}
+        // array of cards with duplicates for matching
         var cards = [
-            { name: 'Rapunzel'},
-            { name: 'Cinderella'},
-            { name: 'Elsa'},
-            { name: 'Belle'},
-            { name: 'Cinderella'},
-            { name: 'Belle'},
-            { name: 'Elsa'},
-            { name: 'Rapunzel'},
+            rapunzel,
+            cinderella,
+            elsa,
+            belle,
+            cinderella,
+            belle,
+            elsa,
+            rapunzel,
         ];
         // Only need one
         var firstSelectedCard = null;
@@ -29,7 +35,7 @@
         function cardClick(cardNumber) {
             // Handle card click event
             $('.face-down-card.card-' + cardNumber).hide();
-            $('.face-up-card.card-' + cardNumber).html(cards[cardNumber].name);
+            $('.face-up-card.card-' + cardNumber).css('background-image', 'url("' + cards[cardNumber].image + '")');
             $('.face-up-card.card-' + cardNumber).show();
             if (firstSelectedCard === null) {
                 firstSelectedCard = cardNumber;
