@@ -28,6 +28,8 @@
             elsa,
             rapunzel,
         ];
+        // Shuffle the cards array
+        cards = cards.sort(() => Math.random() - 0.5);
         // Only need one
         var firstSelectedCard = null;
         // keep count of matches
