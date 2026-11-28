@@ -136,6 +136,22 @@ nav a:hover {
     box-shadow: 0 3px 8px rgba(255, 138, 180, 1);
 }
 
+.face-up-card {
+    width: 232px;
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: var(--accent-color);
+    border-radius: 10px;
+    display: none; /* Initially hidden */
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    box-shadow: 0 3px 8px rgba(255, 182, 193, 1);
+}
+
 .game-board {
     display: grid;
     grid-template-columns: repeat(4, 1fr);

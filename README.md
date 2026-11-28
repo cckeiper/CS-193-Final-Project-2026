@@ -22,7 +22,7 @@ The Sweet Sisters Princess Parties Website needs more features to attract custom
 - Local: VS Code IDE, Chrome browser (debug)
 - Data Sources: Card list in JavaScript
 - Data Storage: None for MVP
-- Libraries: Animation (flip-card), Win Condition (canvas-confetti)
+- Libraries: Animation (flip-card), Win Condition (canvas-confetti), jQuery
 - Card Icons: made in Canva
 
 
