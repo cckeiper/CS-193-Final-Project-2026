@@ -13,20 +13,52 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script lang="javascript">
         var cards = [
-            { name: 'spot1'},
-            { name: 'spot2'},
-            { name: 'spot3'},
-            { name: 'spot4'},
-            { name: 'spot5'},
-            { name: 'spot6'},
-            { name: 'spot7'},
-            { name: 'spot8'}
+            { name: 'Rapunzel'},
+            { name: 'Cinderella'},
+            { name: 'Elsa'},
+            { name: 'Belle'},
+            { name: 'Cinderella'},
+            { name: 'Belle'},
+            { name: 'Elsa'},
+            { name: 'Rapunzel'},
         ];
+        // Only need one
+        var firstSelectedCard = null;
+        // keep count of matches
+        var count = 0;
         function cardClick(cardNumber) {
             // Handle card click event
             $('.face-down-card.card-' + cardNumber).hide();
             $('.face-up-card.card-' + cardNumber).html(cards[cardNumber].name);
             $('.face-up-card.card-' + cardNumber).show();
+            if (firstSelectedCard === null) {
+                firstSelectedCard = cardNumber;
+            } else {
+                if (cards[firstSelectedCard].name === cards[cardNumber].name) {
+                    count++;
+                    // Check if all matches are found
+                    if (count === 4) {
+                        setTimeout(function() {
+                            alert('Congratulations! You found all matches!');
+                        }, 500);
+                    } else {
+                        // Match found, animation
+                        setTimeout(function() {
+                            alert('Match found!');
+                        }, 500);
+                        firstSelectedCard = null; // Reset for next selection
+                    }
+                } else {
+                    // No match, flip back
+                    setTimeout(function() {
+                        $('.face-up-card.card-' + firstSelectedCard).hide();
+                        $('.face-down-card.card-' + firstSelectedCard).show();
+                        $('.face-up-card.card-' + cardNumber).hide();
+                        $('.face-down-card.card-' + cardNumber).show();
+                        firstSelectedCard = null; // Reset for next selection
+                    }, 1000);
+                }
+            }
         }
     </script>
 </head>
@@ -53,21 +85,21 @@
             <div class="game-board">
                 <!-- by implenting card-0, i can hide face-down while also revealing face-up cards -->
                 <div class="face-down-card card-0" onclick="cardClick(0)"></div>
-                <div class="face-up-card card-0" onclick="cardClick(0)"></div>
+                <div class="face-up-card card-0"></div>
                 <div class="face-down-card card-1" onclick="cardClick(1)"></div>
-                <div class="face-up-card card-1" onclick="cardClick(1)"></div>
+                <div class="face-up-card card-1"></div>
                 <div class="face-down-card card-2" onclick="cardClick(2)"></div>
-                <div class="face-up-card card-2" onclick="cardClick(2)"></div>
+                <div class="face-up-card card-2"></div>
                 <div class="face-down-card card-3" onclick="cardClick(3)"></div>
-                <div class="face-up-card card-3" onclick="cardClick(3)"></div>
+                <div class="face-up-card card-3"></div>
                 <div class="face-down-card card-4" onclick="cardClick(4)"></div>
-                <div class="face-up-card card-4" onclick="cardClick(4)"></div>
+                <div class="face-up-card card-4"></div>
                 <div class="face-down-card card-5" onclick="cardClick(5)"></div>
-                <div class="face-up-card card-5" onclick="cardClick(5)"></div>
+                <div class="face-up-card card-5"></div>
                 <div class="face-down-card card-6" onclick="cardClick(6)"></div>
-                <div class="face-up-card card-6" onclick="cardClick(6)"></div>
+                <div class="face-up-card card-6"></div>
                 <div class="face-down-card card-7" onclick="cardClick(7)"></div>
-                <div class="face-up-card card-7" onclick="cardClick(7)"></div>
+                <div class="face-up-card card-7"></div>
             </div>
         </div>
     </main>
