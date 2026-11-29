@@ -22,14 +22,14 @@ The Sweet Sisters Princess Parties Website needs more features to attract custom
 - Local: VS Code IDE, Chrome browser (debug)
 - Data Sources: Card list in JavaScript
 - Data Storage: None for MVP
-- Libraries: Animation (flip-card), Win Condition (canvas-confetti), jQuery
+- Libraries: js-confetti, jQuery
 - Card Icons: made in Canva
 
 
 ## Set-up
 1. Clone repo
 2. Open folders
-3. Open Website in Chrome
+3. Open `matchgame/index.html` in Chrome
 
 
 ## Usage
@@ -37,6 +37,7 @@ How to play:
 - Click to flip cards
 - Find cards with matching icons
 - Win once all the cards are matched
+- Reset by clicking reset button after win
 
 
 ## Roadmap
@@ -49,7 +50,7 @@ How to play:
 ## File Structure
 - assets: This is where static images and assets go.
 - docs: Information about the project.
-- matchgame: This is where the game code will go. So far, index.html and styles.css
+- matchgame: This is where the game code will go.
 
 
 
