@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/js-confetti@latest/dist/js-confetti.browser.js"></script>
     <script lang="javascript">
         // objects for each princess with their image paths
         var rapunzel = { name: 'Rapunzel', image: '../assets/Rapunzel.png'}
@@ -34,6 +35,24 @@
         var firstSelectedCard = null;
         // keep count of matches
         var count = 0;
+
+        function winGame() {
+            $('.overlay-win').fadeIn(500).delay(3000).fadeOut(500);
+            // Display confetti animation
+            const jsConfetti = new JSConfetti();
+            // Specify the number of confetti pieces and emojis to use
+            jsConfetti.addConfetti({
+                emojis: ['👑'],
+                emojiSize: 50,
+                confettiNumber: 300,
+            });
+        }
+
+        function matchFound() {
+            // Show the match overlay
+            $('.overlay-match').fadeIn(500).delay(1000).fadeOut(500);
+        }
+
         function cardClick(cardNumber) {
             // Handle card click event
             $('.face-down-card.card-' + cardNumber).hide();
@@ -46,14 +65,13 @@
                     count++;
                     // Check if all matches are found
                     if (count === 4) {
-                        setTimeout(function() {
-                            alert('Congratulations! You found all matches!');
-                        }, 500);
+                        winGame();
+                        // setTimeout(function() {
+                        //     alert('Congratulations! You found all matches!');
+                        // }, 500);
                     } else {
-                        // Match found, animation
-                        setTimeout(function() {
-                            alert('Match found!');
-                        }, 500);
+                        // Match found, show overlay
+                        matchFound();
                         firstSelectedCard = null; // Reset for next selection
                     }
                 } else {
@@ -108,6 +126,9 @@
                 <div class="face-up-card card-6"></div>
                 <div class="face-down-card card-7" onclick="cardClick(7)"></div>
                 <div class="face-up-card card-7"></div>
+
+                <div class="overlay-match">Match Made!</div>
+                <div class="overlay-win">You Win!</div>
             </div>
         </div>
     </main>

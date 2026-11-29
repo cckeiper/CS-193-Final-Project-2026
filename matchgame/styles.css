@@ -159,6 +159,24 @@ nav a:hover {
     margin-top: 40px;
 }
 
+.overlay-match, .overlay-win {
+  position: absolute;
+  top: 80%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 138, 180, 0.5);
+  color: white;
+  padding: 20px 30px;
+  font-size: 4rem;
+  font-family: 'Dancing Script', cursive;
+    border-radius: 10px;
+  display: none; /* Initially hidden */
+}
+
+/* Overrides for specific overlays */
+.overlay-win {
+  font-size: 8rem;
+}
 
 /* Hero Section */
 .hero {
