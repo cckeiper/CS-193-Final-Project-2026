@@ -26,7 +26,9 @@ body {
     padding: 0 20px;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     font-family: 'Dancing Script', cursive;
     color: var(--dark-color);
 }
@@ -144,7 +146,8 @@ nav a:hover {
     background-repeat: no-repeat;
     background-color: var(--accent-color);
     border-radius: 10px;
-    display: none; /* Initially hidden */
+    display: none;
+    /* Initially hidden */
     align-items: center;
     justify-content: center;
     cursor: pointer;
@@ -159,6 +162,45 @@ nav a:hover {
     margin-top: 40px;
 }
 
+.overlay-match,
+.overlay-win {
+    position: absolute;
+    top: 80%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 138, 180, 0.5);
+    color: white;
+    padding: 20px 30px;
+    font-size: 4rem;
+    font-family: 'Dancing Script', cursive;
+    border-radius: 10px;
+    display: none;
+    /* Initially hidden */
+}
+
+/* Overrides for specific overlays */
+.overlay-win {
+    font-size: 8rem;
+}
+
+.reset-container {
+    width: 100%;
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+}
+
+.reset-button {
+    background-color: var(--primary-color);
+    font-size: 2rem;
+    width: 100px;
+    display: none; /* Initially hidden */
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-family: 'Dancing Script', cursive;
+    transition: background-color 0.3s, transform 0.3s;
+}
 
 /* Hero Section */
 .hero {
@@ -170,7 +212,8 @@ nav a:hover {
     background-position: center;
     display: flex;
     align-items: center;
-    padding-top: 60px; /* Add space for the fixed header */
+    padding-top: 60px;
+    /* Add space for the fixed header */
 }
 
 .hero-overlay {
@@ -249,7 +292,8 @@ section h2 {
     gap: 40px;
 }
 
-.about-text, .about-image {
+.about-text,
+.about-image {
     flex: 1;
 }
 

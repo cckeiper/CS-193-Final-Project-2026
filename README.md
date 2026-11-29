@@ -41,9 +41,9 @@ How to play:
 
 ## Roadmap
 - [ ] Turn Timer
-- [ ] Restart Button
+- [X] Restart Button
 - [ ] Sound Effects
-- [ ] Visual Effects
+- [X] Visual Effects
 
 
 ## File Structure

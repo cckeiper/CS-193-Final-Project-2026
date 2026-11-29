@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/js-confetti@latest/dist/js-confetti.browser.js"></script>
     <script lang="javascript">
         // objects for each princess with their image paths
         var rapunzel = { name: 'Rapunzel', image: '../assets/Rapunzel.png'}
@@ -34,6 +35,39 @@
         var firstSelectedCard = null;
         // keep count of matches
         var count = 0;
+
+        function winGame() {
+            $('.overlay-win').fadeIn(500).delay(3000).fadeOut(500);
+            // Display confetti animation
+            const jsConfetti = new JSConfetti();
+            // Specify the number of confetti pieces and emojis to use
+            jsConfetti.addConfetti({
+                emojis: ['👑'],
+                emojiSize: 50,
+                confettiNumber: 300,
+            });
+            // Show the reset button after winning
+            $('.reset-button').fadeIn(500);
+        }
+
+        function matchFound() {
+            // Show the match overlay
+            $('.overlay-match').fadeIn(500).delay(1000).fadeOut(500);
+        }
+
+        function resetGame() {
+            // Reset the game state
+            firstSelectedCard = null;
+            count = 0;
+            // Hide all face-up cards and show face-down cards
+            $('.face-up-card').hide();
+            $('.face-down-card').show();
+            // Shuffle the cards array again
+            cards = cards.sort(() => Math.random() - 0.5);
+            // Hide the reset button after resetting
+            $('.reset-button').hide();
+        }
+
         function cardClick(cardNumber) {
             // Handle card click event
             $('.face-down-card.card-' + cardNumber).hide();
@@ -46,14 +80,13 @@
                     count++;
                     // Check if all matches are found
                     if (count === 4) {
-                        setTimeout(function() {
-                            alert('Congratulations! You found all matches!');
-                        }, 500);
+                        winGame();
+                        // setTimeout(function() {
+                        //     alert('Congratulations! You found all matches!');
+                        // }, 500);
                     } else {
-                        // Match found, animation
-                        setTimeout(function() {
-                            alert('Match found!');
-                        }, 500);
+                        // Match found, show overlay
+                        matchFound();
                         firstSelectedCard = null; // Reset for next selection
                     }
                 } else {
@@ -78,6 +111,7 @@
                 <a href="#sample">About</a>
                 <a href="#sample">Services</a>
                 <a href="#sample">Contact</a>
+                <a href="#sample">Matching Game</a>
                 <div class="social-icons">
                     <a href="https://www.facebook.com/sweetsistersprincessparties" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
                     <a href="https://www.instagram.com/sweetsistersprincessparties/" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
@@ -108,6 +142,12 @@
                 <div class="face-up-card card-6"></div>
                 <div class="face-down-card card-7" onclick="cardClick(7)"></div>
                 <div class="face-up-card card-7"></div>
+
+                <div class="overlay-match">Match Made!</div>
+                <div class="overlay-win">You Win!</div>
+                <div class="reset-container">
+                    <div class="reset-button" onclick="resetGame()">Reset</div>
+                </div>
             </div>
         </div>
     </main>
