@@ -46,11 +46,26 @@
                 emojiSize: 50,
                 confettiNumber: 300,
             });
+            // Show the reset button after winning
+            $('.reset-button').fadeIn(500);
         }
 
         function matchFound() {
             // Show the match overlay
             $('.overlay-match').fadeIn(500).delay(1000).fadeOut(500);
+        }
+
+        function resetGame() {
+            // Reset the game state
+            firstSelectedCard = null;
+            count = 0;
+            // Hide all face-up cards and show face-down cards
+            $('.face-up-card').hide();
+            $('.face-down-card').show();
+            // Shuffle the cards array again
+            cards = cards.sort(() => Math.random() - 0.5);
+            // Hide the reset button after resetting
+            $('.reset-button').hide();
         }
 
         function cardClick(cardNumber) {
@@ -129,6 +144,9 @@
 
                 <div class="overlay-match">Match Made!</div>
                 <div class="overlay-win">You Win!</div>
+                <div class="reset-container">
+                    <div class="reset-button" onclick="resetGame()">Reset</div>
+                </div>
             </div>
         </div>
     </main>
