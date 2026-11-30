@@ -11,6 +11,7 @@ The Sweet Sisters Princess Parties Website needs more features to attract custom
 - Flip cards with icons
 - Match Detection
 - Win Sequence
+- Reset button to shuffle and play again
 
 ![System flowchart](docs/CS%20193%20Final%20Project.png)
 
@@ -22,13 +23,17 @@ The Sweet Sisters Princess Parties Website needs more features to attract custom
 - Local: VS Code IDE, Chrome browser (debug)
 - Data Sources: Card list in JavaScript
 - Data Storage: None for MVP
-- Libraries: js-confetti, jQuery
+- Libraries: js-confetti, jQuery (both loaded from CDN)
 - Card Icons: made in Canva
 
 
 ## Set-up
+(Nothing to install, only need Chrome and internet connection)
 1. Clone repo
-2. Open folders
+```
+   git clone https://github.com/cckeiper/CS-193-Final-Project-2026.git
+```
+2. Open the `CS-193-Final-Project-2026/matchgame` folder
 3. Open `matchgame/index.html` in Chrome
 
 
@@ -41,6 +46,14 @@ How to play:
 
 
 ## Roadmap
+- [x] Build the game board on the Sweet Sisters page
+- [x] Princess card images
+- [x] Shuffle cards each game
+- [x] Flip cards on click
+- [x] Match detection
+- [x] Win sequence with confetti
+
+Extras:
 - [ ] Turn Timer
 - [X] Restart Button
 - [ ] Sound Effects
@@ -48,10 +61,21 @@ How to play:
 
 
 ## File Structure
-- assets: This is where static images and assets go.
-- docs: Information about the project.
-- matchgame: This is where the game code will go.
+- assets: Card back design and princess card images
+- docs: Eisenhower Matrix, system flowchart, and  example screenshot
+- matchgame: The game code: `index.html` (page + game logic) and `styles.css` (styling, ie. font & colors)
 
+
+### Example
+![Matching game screenshot](docs/example.png)
+​
+- Input: click two Cinderella cards → Output: Animation "Match Made!"
+- Input: click a Cinderella card and a Elsa card → Output: Both cards flip back over after short delay
+- Input: match all 4 pairs → Output: Animation "You Win!" + confetti
+
+
+## Demo
+[Youtube Demo](https://youtu.be/4BeUwZUh_rM)
 
 
 ## Author
